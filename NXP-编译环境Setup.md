@@ -15,9 +15,31 @@
 
 ## 安装依赖包  
 sudo apt-get update  
-sudo apt-get install openssh-server vim git fakeroot libssl-dev bc dosfstools mtools parted kmod  
+sudo apt-get install openssh-server vim git fakeroot libssl-dev bc dosfstools mtools parted kmod flex bison   
 
 ## 解压源码包
 cat OK8MP-linux-sdk.tar.bz2.0* > OK8MP-SDK.tar.bz2
 tar xvf OK8MP-SDK.tar.bz2
 
+## 安装工具包
+cd OK8MP-linux-sdk/
+./environment-setup-aarch64-poky-linux
+sudo chmod 755 /opt/fsl-imx-xwayland/5.4-zeus/environment-setup-aarch64-poky-linux  
+![1674016094250](https://user-images.githubusercontent.com/22252972/213084282-d69e0eaa-4d63-40f2-8f55-960b96ffe987.png)
+
+**Note: 每次新起terminal时需要使用如下命令设置环境变量**
+. /opt/fsl-imx-xwayland/5.4-zeus/environment-setup-aarch64-poky-linux  
+
+## 替换编译脚本  
+这里的编译脚本有点问题，在脚本第5行加入：   
+vi build.sh     
+export MAKE_JOBS=$(nproc)
+ 
+![1674026524489](https://user-images.githubusercontent.com/22252972/213108870-a0c6441b-aaf4-4b1b-a6c6-35ca603a11ff.png)
+
+
+## 开始编译
+./build.sh all  
+如果编译正确，结束后会在images目录下生成ok8mp-linux-fs.sdcard，该文件就是要烧写到flash中的文件（包括kernel、rootfs等）
+
+![1674026576124](https://user-images.githubusercontent.com/22252972/213109009-be507184-aa22-4ee5-af82-4f50a7689a08.png)
